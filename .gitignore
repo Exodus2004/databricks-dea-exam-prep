@@ -1,0 +1,5 @@
+# Keep large raw PDFs, SRT transcripts, and helper scripts local only
+video_resources/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,31 @@
+# 📘 Databricks Certified Data Engineer Associate — Exam Prep (May 2026 Syllabus)
+
+> **Plain-English Study Hub** covering all **7 Official 2026 Exam Domains** (45 Questions, 90 Minutes) — built for fast, stress-free revision anywhere!
+
+---
+
+## 📚 Study Files (Click to Read Directly on GitHub)
+
+| File | What's Inside | When to Read |
+| :--- | :--- | :--- |
+| 🔥 **[VIDEO_COURSE_CONFUSION_PAIRS_AND_UPDATES.md](VIDEO_COURSE_CONFUSION_PAIRS_AND_UPDATES.md)** | **The 6 May 2026 Breaking Changes**, **All 59 Exam Confusion Pairs**, **ABAC & Governed Tags**, and **4 Exam Technique Rules** | **Read First + Night Before Exam!** |
+| 📝 **[VIDEO_COURSE_75_QUESTIONS_BANK.md](VIDEO_COURSE_75_QUESTIONS_BANK.md)** | **75 Worked Practice Questions** (Practice Exams 1, 2 & 3) with **🎯 Deciding Clue** + why every wrong option fails | **Daily Practice (25 Qs / day)** |
+| 📘 **[DATABRICKS_DEA_MASTER_GUIDE.md](DATABRICKS_DEA_MASTER_GUIDE.md)** | Full Plain-English **7-Domain Concept Guide** + exact PySpark/SQL syntax + **60-Second Memory Card** | **Concept Revision** |
+| 🧪 **[DATABRICKS_DEA_MOCK_EXAM.md](DATABRICKS_DEA_MOCK_EXAM.md)** | **45-Question Official-Weight Mock Exam** (matching the real 45-question / 90-minute format) | **Final Dress Rehearsal** |
+
+---
+
+## 📊 2026 Exam Domain Weights (45 Questions, 90 Mins)
+1. **Databricks Intelligence Platform:** 6% (~3 Qs)
+2. **Data Ingestion and Loading:** 21% (~9 Qs) — *Auto Loader (`cloudFiles`), `COPY INTO`, Lakeflow Connect*
+3. **Data Transformation and Modeling:** 22% (~10 Qs) — *Delta Lake, PySpark/SQL, Medallion, Lakeflow Declarative Pipelines*
+4. **Working with Lakeflow Jobs:** 16% (~7 Qs) — *DAGs, Task Values, Triggers, Repair Run*
+5. **Implementing CI/CD:** 10% (~4–5 Qs) — *Git Folders, Declarative Automation Bundles (DABs)*
+6. **Troubleshooting, Monitoring & Optimization:** 10% (~4–5 Qs) — *Spark UI Skew/Shuffle/Spill, Liquid Clustering, Predictive Optimization*
+7. **Governance and Security:** 15% (~7 Qs) — *Unity Catalog, `GRANT`/`REVOKE` (No `DENY`!), Dynamic Views, ABAC & Tags*
+
+---
+
+## 🔗 Original Video & Slide Credits
+* Course Video: [Databricks Certified Data Engineer Associate Full Course (12 Hours)](https://www.youtube.com/watch?v=3cTu6gQCEWs)
+* Interactive Quizzes & Original Slide PDFs: [certcloudprojects.com](https://certcloudprojects.com/courses/databricks-data-engineer-associate/)
