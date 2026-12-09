@@ -8,7 +8,8 @@
 
 | File | What's Inside | When to Read |
 | :--- | :--- | :--- |
-| 🔥 **[VIDEO_COURSE_CONFUSION_PAIRS_AND_UPDATES.md](VIDEO_COURSE_CONFUSION_PAIRS_AND_UPDATES.md)** | **The 6 May 2026 Breaking Changes**, **All 59 Exam Confusion Pairs**, **ABAC & Governed Tags**, and **4 Exam Technique Rules** | **Read First + Night Before Exam!** |
+| 🌟 **[VIDEO_ONLY_MASTER_STUDY_GUIDE.md](VIDEO_ONLY_MASTER_STUDY_GUIDE.md)** | **Complete Plain-English Master Guide from ALL 33 Video Modules** — every exact command, numeric limit, default, and exam trap across all 7 domains | **Primary Study Guide!** |
+| 🔥 **[VIDEO_COURSE_CONFUSION_PAIRS_AND_UPDATES.md](VIDEO_COURSE_CONFUSION_PAIRS_AND_UPDATES.md)** | **The 6 May 2026 Breaking Changes**, **All 59 Exam Confusion Pairs**, **ABAC & Governed Tags**, and **4 Exam Technique Rules** | **Night Before & Morning of Exam!** |
 | 📝 **[VIDEO_COURSE_75_QUESTIONS_BANK.md](VIDEO_COURSE_75_QUESTIONS_BANK.md)** | **75 Worked Practice Questions** (Practice Exams 1, 2 & 3) with **🎯 Deciding Clue** + why every wrong option fails | **Daily Practice (25 Qs / day)** |
 | 📘 **[DATABRICKS_DEA_MASTER_GUIDE.md](DATABRICKS_DEA_MASTER_GUIDE.md)** | Full Plain-English **7-Domain Concept Guide** + exact PySpark/SQL syntax + **60-Second Memory Card** | **Concept Revision** |
 | 🧪 **[DATABRICKS_DEA_MOCK_EXAM.md](DATABRICKS_DEA_MOCK_EXAM.md)** | **45-Question Official-Weight Mock Exam** (matching the real 45-question / 90-minute format) | **Final Dress Rehearsal** |
