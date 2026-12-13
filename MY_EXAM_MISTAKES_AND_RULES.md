@@ -269,3 +269,121 @@ What does this sequence indicate?
 
 > **✅ GOLDEN RULE:** Lakeflow Connect DB CDC always does: **1. Initial full snapshot once** ➔ **2. Switch to Incremental CDC** ➔ **3. Save binlog/WAL bookmark (`CDC offset`)** so future runs read ONLY changes after that offset! ("Full refresh" erases history and reloads everything—never uses CDC offsets!)
 
+---
+
+## ❌ Mistake #18 *(Domain 1, Q10)*: Unity Catalog Object Hierarchy (`Metastore` vs. `Schema`)
+**Question:** In the Unity Catalog securable object hierarchy, where do **External Locations** and **Storage Credentials** sit?
+* ❌ **A) Inside a Schema alongside tables, views, and volumes (`catalog.schema.external_location`) ⬅️ You picked**
+* ✅ **B) Directly under the Metastore (above Catalogs)**
+* C) Inside the `workspace.default` Catalog as hidden Delta tables
+* D) Inside the Control Plane Git Folder configuration (`databricks.yml`)
+
+> **✅ GOLDEN RULE:**
+> * Directly under **Metastore (above Catalogs):** **Catalogs, Storage Credentials, External Locations, Connections, Shares, Recipients, Providers** *(metastore-level admin objects—notice they NEVER have 3-part names!)*
+> * Inside a **Schema (`catalog.schema.object`)**: **Tables, Views, Volumes, Functions, Registered Models** ONLY!
+
+---
+
+## ❌ Mistake #19 *(Domain 2, Q5)*: Auto Loader Cost Fix = `Managed File Events` (NOT `incrementalListing`!)
+**Question:** An Auto Loader job ingests 3 million small JSON files per hour using directory listing. Today, cloud storage **LIST API billing** has become the largest item on the cloud invoice. What is the **best fix**?
+* ✅ **A) Enable `cloudFiles.useManagedFileEvents = true` (or File Notifications) on the external location**
+* ❌ **B) Enable `cloudFiles.incrementalListing = true` because directory listing incrementally skips old folders on DBR 17.3+ ⬅️ You picked**
+* C) Set `cloudFiles.includeExistingFiles = false` on the running stream
+* D) Switch from Auto Loader to `COPY INTO` on a Serverless SQL Warehouse
+
+> **✅ GOLDEN RULE:** `cloudFiles.incrementalListing` is **DEPRECATED** (defaults to `false` from DBR 17.3 LTS)! Whenever a question says **"millions of files + high LIST API costs"**, the fix is ALWAYS **File Notifications / `useManagedFileEvents = true`**! *(Note: `includeExistingFiles` is evaluated ONLY on stream start #1—changing it later does nothing!)*
+
+---
+
+## ❌ Mistake #20 *(Domain 2, Q6)*: Auto Loader `none` vs. `rescue` Mode!
+**Question:** An Auto Loader stream reads JSON using an **explicit fixed schema** supplied via `.schema(fixed_schema)` and sets `cloudFiles.schemaEvolutionMode = "none"`. Today a vendor adds an extra JSON key `"discount_tag": "SUMMER"` to new files. What happens?
+* A) The stream stops immediately with `UnknownFieldException` and refuses to restart
+* B) The target table automatically gains a new `discount_tag` column on the next micro-batch
+* ✅ **C) The stream ignores the new `discount_tag` column completely without crashing and without altering the target schema**
+* ❌ **D) All values of `discount_tag` are automatically written into a `_rescued_data` column ⬅️ You picked**
+
+> **✅ GOLDEN RULE:** Compare the two "don't fail, don't evolve" modes:
+> * **`none`** *(default when fixed `.schema(...)` is supplied)* ➔ **IGNORES** new columns silently (NO `_rescued_data` unless `rescuedDataColumn` is separately configured!).
+> * **`rescue`** ➔ **SAVES** new/bad columns inside **`_rescued_data`**!
+
+---
+
+## ⚠️ REPEAT ALERT on Mistake #3 *(Domain 2, Q10 & Round B Q5 — 3rd Miss!)*:
+* **STOP AND LOCK THIS IN FOREVER:** Whenever a JDBC question mentions `lowerBound` / `upperBound`:
+  * **`lowerBound` and `upperBound` NEVER FILTER ANY ROWS!!**
+  * Even if you set `lowerBound = 9200001`, Spark STILL pulls rows `1` through `9,200,000` (dumping them all into Partition 1)!
+  * Want **ONLY** 2026 rows? You **MUST** write **`WHERE order_date >= '2026-01-01'`** inside **`query = "..."`**!
+
+---
+
+## ❌ Mistake #21 *(Domain 2B, Q2)*: Auto Loader Managed File Events (`7-Day Expiry`)
+**Question:** An Auto Loader stream using **Managed File Events** (`cloudFiles.useManagedFileEvents = true`) is paused for **12 days**. Why does Databricks say Managed File Events streams should run **at least once every 7 days**?
+* ❌ **A) Because Delta Lake deletes the entire `schemaLocation` folder automatically after 7 days of inactivity ⬅️ You picked**
+* ✅ **B) Because the Managed File Events read position/cursor expires after 7 days**
+* C) Because `checkpointLocation` commits automatically expire and empty after 7 days
+* D) Because cloud providers automatically convert external locations to `hive_metastore` after 7 days
+
+> **✅ GOLDEN RULE:** Delta Lake NEVER deletes `schemaLocation` or `checkpointLocation` after 7 days! (`7 days` = **`VACUUM` default retention** AND **Managed File Events cursor expiry**!).
+
+---
+
+## ❌ Mistake #22 *(Domain 2B, Q3)*: Auto Loader Numbers Loaded as `STRING` Fix = `inferColumnTypes`!
+**Question:** An Auto Loader pipeline reads JSON files containing `"unit_price": 125` and `"in_stock": true` using `cloudFiles.schemaLocation`, without an explicit schema. Both arrived as **`STRING`**. Which option changes Auto Loader so it detects numeric/boolean types during inference?
+* ❌ **A) `.option("cloudFiles.schemaEvolutionMode", "addNewColumns")` ⬅️ You picked**
+* ✅ **B) `.option("cloudFiles.inferColumnTypes", "true")`**
+* C) `.option("cloudFiles.allowOverwrites", "true")`
+* D) `.option("cloudFiles.useManagedFileEvents", "true")`
+
+> **✅ GOLDEN RULE:** `schemaEvolutionMode` (`addNewColumns` / `rescue`) ONLY handles *future extra columns*! To make Auto Loader infer `INT`/`BOOLEAN` instead of `STRING` on JSON/CSV, set **`.option("cloudFiles.inferColumnTypes", "true")`** (or supply `schemaHints`)!
+
+---
+
+## ❌ Mistake #23 *(Domain 2B, Q8)*: Kafka = Structured Streaming (NEVER Lakehouse Federation!)
+**Question:** An Apache Kafka topic streams `50,000` JSON events per second and downstream fraud analytics requires `< 30 second` latency into Bronze. Which ingestion mechanism should be used?
+* A) Auto Loader (`cloudFiles`) with `cloudFiles.format = "kafka"`
+* ✅ **B) Structured Streaming (`spark.readStream.format("kafka")`) writing to Delta Lake**
+* C) `COPY INTO` scheduled every 30 seconds via a Lakeflow Job
+* ❌ **D) Lakehouse Federation registering the Kafka cluster as a Foreign Catalog ⬅️ You picked**
+
+> **✅ GOLDEN RULE:**
+> * **Kafka / Event Hubs / PubSub** ➔ ALWAYS **Structured Streaming (`format("kafka")`)**! (NEVER Auto Loader, NEVER `COPY INTO`, NEVER Lakehouse Federation!).
+> * **Lakehouse Federation** = Querying **SQL databases** (Postgres, MySQL, Snowflake) **in place without copying**!
+
+---
+
+## ❌ Mistake #24 *(Detective Q4)*: Never Pick "Executor Memory" When Spark UI Says **"Zero Spill"**!
+**Question:** A job slows from 8 minutes to 55 minutes. In the Spark UI longest stage: **Zero spill (memory or disk)** is reported, **no task failed**, most tasks finish in **12 seconds**, and **1 task runs for 54 minutes**. What is the best action?
+* ❌ **A) Double `spark.executor.memory` on every worker node so spilled data fits in RAM ⬅️ You picked**
+* B) Inspect task failure retry logs in stderr to see why Spark restarted failed tasks
+* ✅ **C) Verify Adaptive Query Execution (AQE) skew join handling is enabled (or filter/salt hot keys)**
+* D) Double the number of worker nodes so evenly slow tasks complete in half the time
+
+> **✅ GOLDEN RULE:** Read the negative clue first! **"Zero spill"** = instantly cross out `executor.memory`! And **`12 seconds` vs `54 minutes`** (1 slow straggler) = **Data Skew** (`C`), NOT adding workers (`D`)!
+
+---
+
+## ❌ Mistake #25 *(Final Detective Q2)*: Watch Out for Fake `cluster_size` Limits vs. Real `COPY INTO` Rules!
+**Question:** Which platform constraint actually applies to SQL **`COPY INTO`**?
+* A) `COPY INTO` deletes files automatically from cloud storage 90 days after ingestion
+* ✅ **B) `FILES` cannot be combined with `PATTERN`, and `FILES` accepts at most `1,000` files**
+* C) `COPY INTO` works only on files larger than `10 MB` and requires `ALL PRIVILEGES` on the metastore
+* ❌ **D) `COPY INTO` ignores all files if `cluster_size` is smaller than `Medium` ⬅️ You picked**
+
+> **✅ GOLDEN RULE:** Databricks **NEVER** silently ignores files based on cluster size (`Small` / `Medium` / `Large`)! Spot `"only works on >= Medium"` as a **FAKE INVENTED LIMIT**! Real `COPY INTO` limits: **`FILES` max `1,000`**, and **`FILES` & `PATTERN` are mutually exclusive**!
+
+---
+
+## ❌ Mistake #26 *(Final Detective Q3)*: `UNSET MANAGED` (NOT `VACUUM`!) Protects Converted Tables From `DROP TABLE`!
+**Question:** An external Delta table was converted via `SET MANAGED` on DBR 17.3 with Predictive Optimization enabled. **20 days later**, an engineer wants to run `DROP TABLE` **without losing the underlying data files**. What must they do first?
+* A) Nothing—running `DROP TABLE` leaves the original `abfss://old/inv` files safely untouched
+* ✅ **B) Run `ALTER TABLE finance.silver.invoices UNSET MANAGED` first (otherwise `DROP TABLE` deletes the managed files, and old external files were already deleted after 14 days)**
+* ❌ **C) Run `VACUUM finance.silver.invoices RETAIN 0 HOURS` before running `DROP TABLE` ⬅️ You picked**
+* D) Set `cloudFiles.allowOverwrites = true` on the workspace metastore
+
+> **✅ GOLDEN RULE:** **`VACUUM` deletes old files**—it NEVER saves data from `DROP TABLE`! To run `DROP TABLE` without deleting files after `SET MANAGED`, you MUST convert it back to External via **`ALTER TABLE ... UNSET MANAGED`**! *(Remember timers: **14 days** deletes old external files after `SET MANAGED`; **7 days** deletes managed files after `UNSET MANAGED`!)*
+
+
+
+
+
+
