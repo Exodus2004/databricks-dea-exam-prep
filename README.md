@@ -8,7 +8,9 @@
 
 | File | What's Inside | When to Read |
 | :--- | :--- | :--- |
-| 🌟 **[VIDEO_ONLY_MASTER_STUDY_GUIDE.md](VIDEO_ONLY_MASTER_STUDY_GUIDE.md)** | **Complete Plain-English Master Guide from ALL 33 Video Modules** — every exact command, numeric limit, default, and exam trap across all 7 domains | **Primary Study Guide!** |
+| 🏆 **[SUNDAY_NIGHT_FINAL_CHEATSHEET.md](SUNDAY_NIGHT_FINAL_CHEATSHEET.md)** | **ONE-STOP 20-Min Final Cheatsheet** — all 30 exam topics, every 2026 rule & every mistake in plain English | **Read This Afternoon & 30 Mins Before Exam!** |
+| 🚨 **[MY_EXAM_MISTAKES_AND_RULES.md](MY_EXAM_MISTAKES_AND_RULES.md)** | **Personal Mistake Log (17 Real Traps)** — full questions, what tripped me, and the Golden Rule for each | **Quick Mistake Shield!** |
+| 🌟 **[VIDEO_ONLY_MASTER_STUDY_GUIDE.md](VIDEO_ONLY_MASTER_STUDY_GUIDE.md)** | **Complete Plain-English Master Guide from ALL 33 Video Modules** — every exact command, numeric limit, default, and exam trap across all 7 domains | **Deep Concept Reference** |
 | 🔥 **[VIDEO_COURSE_CONFUSION_PAIRS_AND_UPDATES.md](VIDEO_COURSE_CONFUSION_PAIRS_AND_UPDATES.md)** | **The 6 May 2026 Breaking Changes**, **All 59 Exam Confusion Pairs**, **ABAC & Governed Tags**, and **4 Exam Technique Rules** | **Night Before & Morning of Exam!** |
 | 📝 **[VIDEO_COURSE_75_QUESTIONS_BANK.md](VIDEO_COURSE_75_QUESTIONS_BANK.md)** | **75 Worked Practice Questions** (Practice Exams 1, 2 & 3) with **🎯 Deciding Clue** + why every wrong option fails | **Daily Practice (25 Qs / day)** |
 | 📘 **[DATABRICKS_DEA_MASTER_GUIDE.md](DATABRICKS_DEA_MASTER_GUIDE.md)** | Full Plain-English **7-Domain Concept Guide** + exact PySpark/SQL syntax + **60-Second Memory Card** | **Concept Revision** |
